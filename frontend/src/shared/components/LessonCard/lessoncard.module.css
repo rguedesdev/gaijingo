@@ -1,0 +1,151 @@
+/* --- Estilos do LessonCard --- */
+.lessonCard {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #141414;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 2px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+
+  /* Transição apenas para a elevação e sombra */
+  transition:
+    transform 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.2s ease;
+
+  /* --- CORREÇÕES DE RENDERIZAÇÃO NO HOVER --- */
+  /* 1. Avisa o navegador que o elemento vai sofrer transformações, preparando a GPU */
+  will-change: transform;
+
+  /* 2. Força a renderização em ambiente 3D para evitar textos borrados ou tremidos */
+  transform: translateZ(0);
+
+  /* 3. Evita artefatos visuais nas bordas com overflow: hidden em navegadores baseados em Chromium */
+  backface-visibility: hidden;
+}
+
+/* Apenas elevação no hover */
+.lessonCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Container para isolar a imagem e o aspecto 16:9 */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: block;
+}
+
+.lessonImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Badge do Check de Conclusão */
+.completedBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #2e7d32;
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+/* Área de conteúdo abaixo da imagem */
+.lessonOverlay {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: linear-gradient(to top, #141414 85%, rgba(20, 20, 20, 0.4) 100%);
+  color: #ffffff;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* Mantém um espaçamento vertical uniforme entre os textos */
+}
+
+.lessonTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Texto em Português */
+.lessonText {
+  font-size: 0.85rem;
+  color: #ffffff; /* Deixando a tradução principal clara */
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Texto em Japonês (Abaixo do Português) */
+.japaneseText {
+  font-size: 0.8rem;
+  color: #b3b3b3; /* Tom ligeiramente mais fosco para criar hierarquia visual */
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  font-family: sans-serif; /* Garante boa renderização dos Kanjis/Kanas */
+}
+
+/* Componentes da Barra de Progresso */
+.progressContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.progressBarBg {
+  flex: 1;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(to right, #b5161e, #e52d27);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  font-size: 0.75rem;
+  color: #777777;
+  min-width: 30px;
+  text-align: right;
+}
+
+/* Transição de cor caso a lição atinja os 100% */
+.completedCard .progressBarFill {
+  background: #2e7d32;
+}

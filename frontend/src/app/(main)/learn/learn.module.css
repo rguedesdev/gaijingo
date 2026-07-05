@@ -1,0 +1,37 @@
+.page {
+  width: 100%;
+  max-width: 160cd0px;
+  min-height: 100vh;
+  margin-left: 0;
+  margin-right: auto;
+  padding-inline: 16px;
+}
+
+.learnContainer {
+  margin-top: 40px;
+}
+
+/* O Grid agora controla quantos cards aparecem por linha */
+.cardsGrid {
+  display: grid;
+  /* Mudamos de 1fr para auto. Agora, se sobrar espaço horizontal, a grid não estica os cards infinitamente */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 360px));
+  gap: 16px;
+
+  /* Centraliza o bloco da grid inteira em relação à página */
+  justify-content: center;
+}
+/* Estilos do título e linha que vieram para cá */
+.learnTitle {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.animesAiringHr {
+  border: none;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #b5161e, transparent);
+  margin-top: 20px;
+  margin-bottom: 30px;
+}

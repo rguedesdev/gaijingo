@@ -1,0 +1,231 @@
+:root {
+  --bg--primary: hsl(220, 15%, 10%);
+  --bg--active: hsl(220, 13%, 24%);
+  --bg--hover: hsl(220, 13%, 18%);
+  --bg--focus: hsl(220, 13%, 22%);
+
+  --gray--primary: hsl(215, 14%, 60%);
+  --gray--secondary: hsl(218, 12%, 75%);
+  --dark--primary: hsl(0, 0%, 95%);
+  --dark--secondary: hsl(218, 12%, 85%);
+
+  --expanded: 16.875rem; /* 270px */
+  --collapsed: 4.5rem; /* 72px */
+  --item: 2.25rem;
+  --brad-outer: 0.75rem;
+  --frame-space: 0.5rem;
+  --brad-inner: calc(var(--brad-outer) - var(--frame-space));
+}
+
+.verticalSidebar {
+  display: flex;
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  padding: 16px 0 16px 16px;
+  transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: width;
+  flex-shrink: 0;
+}
+
+.expanded {
+  width: var(--expanded);
+}
+
+.collapsed {
+  width: var(--collapsed);
+}
+
+.nav {
+  background: var(--bg--primary);
+  display: flex;
+  flex-flow: column;
+  border-radius: var(--brad-outer) !important;
+  padding: var(--frame-space);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.2),
+    0 2px 4px -1px rgba(0, 0, 0, 0.14);
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.sidebarToggleContainer {
+  block-size: var(--item);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.expanded .sidebarToggleContainer {
+  justify-content: flex-end;
+}
+
+.navToggle {
+  block-size: 100%;
+  aspect-ratio: 1;
+  background: none;
+  border: none;
+  color: var(--gray--primary);
+  transition: all 233ms ease-in;
+  border-radius: var(--brad-inner);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.navToggle:hover {
+  background: var(--bg--hover);
+  color: var(--dark--primary);
+}
+
+.toggleIcons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Container da Logo estático que NUNCA muda de altura nem de posição vertical */
+.figure {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--item);
+  margin-top: 0.5rem;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+}
+
+/* O ícone da logo ganha a mesma largura dos ícones do menu, travando o alinhamento */
+.logoIcon {
+  width: var(--item);
+  height: var(--item);
+  object-fit: contain;
+  filter: invert(1);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Texto da marca que vai sumir suavemente junto com a transição da barra */
+.logoText {
+  color: var(--dark--primary);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 1;
+  transition:
+    opacity 200ms ease,
+    transform 250ms ease;
+}
+
+/* REMOVIDO o colapso do .figure. Agora aplicamos apenas no texto interno: */
+.collapsed .logoText {
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+  width: 0;
+  overflow: hidden;
+}
+
+.sidebarWrapper {
+  --list-gap: 0.5rem;
+  display: flex;
+  flex-flow: column;
+  gap: var(--list-gap);
+  margin-top: 1.5rem;
+}
+
+.sidebarList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-flow: column;
+  gap: 0.125rem;
+}
+
+.sidebarItem {
+  block-size: var(--item);
+  border-radius: var(--brad-inner);
+  width: 100%;
+  position: relative;
+}
+
+.sidebarLink {
+  display: flex;
+  text-decoration: none;
+  block-size: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: inherit;
+  color: var(--gray--secondary);
+  width: 100%;
+}
+
+.icon {
+  aspect-ratio: 1;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray--primary);
+  flex-shrink: 0;
+  width: var(--item);
+}
+
+.text {
+  pointer-events: none;
+  color: var(--gray--secondary);
+  font-size: 0.875em;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 1;
+  transition:
+    opacity 200ms ease,
+    transform 250ms ease;
+  transform: translateX(0);
+}
+
+.collapsed .text {
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+  width: 0;
+  overflow: hidden;
+}
+
+.sidebarLink:hover {
+  background: var(--bg--hover);
+  color: var(--dark--primary);
+}
+
+.sidebarLink:hover .icon {
+  color: var(--dark--primary);
+}
+
+.sidebarLink:focus {
+  background: var(--bg--focus);
+  outline: none;
+}
+
+.sidebarLink:active {
+  background-color: var(--bg--active);
+}

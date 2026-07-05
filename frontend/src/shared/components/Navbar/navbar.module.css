@@ -1,0 +1,25 @@
+.navbarContainer {
+  width: 100%;
+  height: 70px;
+  background-color: #b5161e;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.navUl {
+  width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+
+  display: flex;
+  gap: 20px;
+}
+
+.navLi {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
